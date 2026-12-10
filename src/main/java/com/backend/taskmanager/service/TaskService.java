@@ -1,0 +1,57 @@
+package com.backend.taskmanager.service;
+
+import com.backend.taskmanager.dto.TaskRequest;
+import com.backend.taskmanager.dto.TaskResponse;
+import com.backend.taskmanager.entity.Task;
+import com.backend.taskmanager.exception.ResourceNotFoundException;
+import com.backend.taskmanager.repository.TaskRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+/// tells spring that this class is a service component
+/// Spring automatically creates and manages its instance (a bean)
+@Service
+public class TaskService {
+
+    private final TaskRepository taskRepository;
+
+    public TaskService(TaskRepository taskRepository) {
+        this.taskRepository = taskRepository;
+    }
+
+    public TaskResponse createTask(TaskRequest request) {
+        Task task = new Task();
+
+        task.setTitle(request.getTitle());
+        task.setDescription(request.getDescription());
+
+        Task savedTask = taskRepository.save(task);
+
+        return mapToResponse(savedTask);
+    }
+
+    public List<TaskResponse> getAllTasks() {
+        return taskRepository.findAll().stream().map(this::mapToResponse).toList();
+    }
+
+    public TaskResponse getTaskById(Long id) {
+        Task task = taskRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Task not found with ID: :" + id));
+        return mapToResponse(task);
+    }
+
+    public void deleteTask(Long id) {
+        taskRepository.deleteById(id);
+    }
+
+    private TaskResponse mapToResponse(Task task) {
+        return new TaskResponse(
+                task.getId(),
+                task.getTitle(),
+                task.getDescription(),
+                task.isCompleted(),
+                task.getCreatedAt()
+        );
+    }
+}
