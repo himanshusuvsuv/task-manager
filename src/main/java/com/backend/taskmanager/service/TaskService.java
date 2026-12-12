@@ -42,6 +42,9 @@ public class TaskService {
     }
 
     public void deleteTask(Long id) {
+        if (!taskRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Task not found with ID: " + id);
+        }
         taskRepository.deleteById(id);
     }
 
