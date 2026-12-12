@@ -44,4 +44,20 @@ public class TaskController {
     public ResponseEntity<TaskResponse> updateTask(@PathVariable Long id, @Valid @RequestBody TaskRequest request) {
         return ResponseEntity.ok(taskService.updateTask(id, request));
     }
+
+    @PatchMapping("/{id}/status")
+    public ResponseEntity<TaskResponse> updateTaskStatus(
+            @PathVariable Long id,
+            @RequestParam boolean completed) {
+
+        return ResponseEntity.ok(taskService.updateTaskStatus(id, completed));
+    }
+
 }
+
+/// We are sending JSON body from our request and spring automatically maps it to (say) TaskRequest
+/// We just need to specify in controller what kinda request we are making
+
+/// @PathVariables
+/// @RequestBody
+/// @RequestParam (query params)

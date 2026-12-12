@@ -59,6 +59,18 @@ public class TaskService {
         return mapToResponse(updatedTask);
     }
 
+    public TaskResponse updateTaskStatus(Long id, boolean completed) {
+
+        Task task = taskRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Task not found with ID: " + id));
+
+        task.setCompleted(completed);
+
+        Task updatedTask = taskRepository.save(task);
+
+        return mapToResponse(updatedTask);
+    }
+
     private TaskResponse mapToResponse(Task task) {
         return new TaskResponse(
                 task.getId(),
