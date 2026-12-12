@@ -45,6 +45,20 @@ public class TaskService {
         taskRepository.deleteById(id);
     }
 
+    public TaskResponse updateTask(Long id, TaskRequest request) {
+        Task task = taskRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Task not found with ID: " + id
+                ));
+
+        task.setTitle(request.getTitle());
+        task.setDescription(request.getDescription());
+
+        Task updatedTask = taskRepository.save(task);
+
+        return mapToResponse(updatedTask);
+    }
+
     private TaskResponse mapToResponse(Task task) {
         return new TaskResponse(
                 task.getId(),
