@@ -31,8 +31,14 @@ public class TaskService {
         return mapToResponse(savedTask);
     }
 
-    public Page<TaskResponse> getAllTasks(Pageable pageable) {
-        return taskRepository.findAll(pageable).map(this::mapToResponse);
+    public Page<TaskResponse> getAllTasks(Boolean completed, Pageable pageable) {
+        Page<Task> task;
+        if (completed == null) {
+            task = taskRepository.findAll(pageable);
+        } else {
+            task = taskRepository.findByCompleted(completed, pageable);
+        }
+        return task.map(this::mapToResponse);
     }
 
     public TaskResponse getTaskById(Long id) {

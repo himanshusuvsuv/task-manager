@@ -27,8 +27,10 @@ public class TaskController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<TaskResponse>> getAllTasks(@PageableDefault(size = 10, sort = "id") Pageable pageable) {
-        return ResponseEntity.ok(taskService.getAllTasks(pageable));
+    public ResponseEntity<Page<TaskResponse>> getAllTasks(
+            @PageableDefault(size = 10, sort = "id") Pageable pageable,
+            @RequestParam Boolean completed) {
+        return ResponseEntity.ok(taskService.getAllTasks(completed,  pageable));
     }
 
     @GetMapping("/{id}")
