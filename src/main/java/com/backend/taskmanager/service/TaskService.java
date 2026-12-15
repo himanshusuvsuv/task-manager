@@ -31,14 +31,17 @@ public class TaskService {
         return mapToResponse(savedTask);
     }
 
-    public Page<TaskResponse> getAllTasks(Boolean completed, Pageable pageable) {
-        Page<Task> task;
-        if (completed == null) {
-            task = taskRepository.findAll(pageable);
-        } else {
-            task = taskRepository.findByCompleted(completed, pageable);
-        }
-        return task.map(this::mapToResponse);
+    public Page<TaskResponse> getTasks(
+            Boolean completed,
+            String keyword,
+            Pageable pageable) {
+
+        // creating a new variable because reassigning functional param is not a good practice in general.
+        String normalizedKeyword = (keyword == null || keyword.isBlank()) ? null : keyword.trim();
+
+        Page<Task> tasks = taskRepository.searchTasks(completed, normalizedKeyword, pageable);
+
+        return tasks.map(this::mapToResponse);
     }
 
     public TaskResponse getTaskById(Long id) {
