@@ -6,8 +6,8 @@ import com.backend.taskmanager.entity.Task;
 import com.backend.taskmanager.exception.ResourceNotFoundException;
 import com.backend.taskmanager.repository.TaskRepository;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 /// tells spring that this class is a service component
 /// Spring automatically creates and manages its instance (a bean)
@@ -31,8 +31,8 @@ public class TaskService {
         return mapToResponse(savedTask);
     }
 
-    public List<TaskResponse> getAllTasks() {
-        return taskRepository.findAll().stream().map(this::mapToResponse).toList();
+    public Page<TaskResponse> getAllTasks(Pageable pageable) {
+        return taskRepository.findAll(pageable).map(this::mapToResponse);
     }
 
     public TaskResponse getTaskById(Long id) {

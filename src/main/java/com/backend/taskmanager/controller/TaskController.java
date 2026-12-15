@@ -4,10 +4,11 @@ import com.backend.taskmanager.dto.TaskRequest;
 import com.backend.taskmanager.dto.TaskResponse;
 import com.backend.taskmanager.service.TaskService;
 import jakarta.validation.Valid;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController  /// Marks this class as a REST API controller.
 @RequestMapping("/api/tasks")  /// Defines the base URL.
@@ -26,8 +27,8 @@ public class TaskController {
     }
 
     @GetMapping
-    public List<TaskResponse> getAllTasks() {
-        return taskService.getAllTasks();
+    public ResponseEntity<Page<TaskResponse>> getAllTasks(@PageableDefault(size = 10, sort = "id") Pageable pageable) {
+        return ResponseEntity.ok(taskService.getAllTasks(pageable));
     }
 
     @GetMapping("/{id}")
