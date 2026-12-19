@@ -5,6 +5,7 @@ import com.backend.taskmanager.dto.TaskResponse;
 import com.backend.taskmanager.entity.Task;
 import com.backend.taskmanager.exception.ResourceNotFoundException;
 import com.backend.taskmanager.repository.TaskRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -20,6 +21,9 @@ public class TaskService {
         this.taskRepository = taskRepository;
     }
 
+    /// [@Transactional] is put on the service because we can use multiple repository inside service method
+    /// if one fails, all other steps are rolled back.
+    @Transactional
     public TaskResponse createTask(TaskRequest request) {
         Task task = new Task();
 
