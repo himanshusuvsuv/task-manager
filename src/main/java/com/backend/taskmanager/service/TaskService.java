@@ -61,6 +61,7 @@ public class TaskService {
         taskRepository.deleteById(id);
     }
 
+    @Transactional
     public TaskResponse updateTask(Long id, TaskRequest request) {
         Task task = taskRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(
@@ -75,6 +76,7 @@ public class TaskService {
         return mapToResponse(updatedTask);
     }
 
+    @Transactional
     public TaskResponse updateTaskStatus(Long id, boolean completed) {
 
         Task task = taskRepository.findById(id)

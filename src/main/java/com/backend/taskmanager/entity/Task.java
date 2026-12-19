@@ -21,6 +21,9 @@ public class Task {
 
     private LocalDateTime createdAt = LocalDateTime.now();
 
+    @Version
+    private Long version;
+
     // Getters and setters
     public Long getId() {
         return id;
