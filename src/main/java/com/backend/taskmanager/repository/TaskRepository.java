@@ -1,13 +1,16 @@
 package com.backend.taskmanager.repository;
 
 import com.backend.taskmanager.entity.Task;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface TaskRepository extends JpaRepository<Task, Long> {
     // hibernate automatically write a query for this method from functional params
@@ -32,6 +35,10 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
             @Param("keyword") String keyword,
             Pageable pageable
     );
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT t FROM Task t WHERE t.id = :id")
+    Optional<Task> findByIdForUpdate(@Param("id") Long id);
 }
 
 ///    No implementation required.

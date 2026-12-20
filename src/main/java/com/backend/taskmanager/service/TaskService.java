@@ -101,6 +101,19 @@ public class TaskService {
         return mapToResponse(updatedTask);
     }
 
+    @Transactional
+    public TaskResponse updateTask(Long id, TaskRequest request) {
+
+        Task task = taskRepository.findByIdForUpdate(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Task not found"));
+
+        task.setTitle(request.getTitle());
+        task.setDescription(request.getDescription());
+
+        return mapToResponse(task);
+    }
+
     private TaskResponse mapToResponse(Task task) {
         return new TaskResponse(
                 task.getId(),
