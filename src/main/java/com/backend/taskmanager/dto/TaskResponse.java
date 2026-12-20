@@ -9,14 +9,16 @@ public class TaskResponse {
     private String description;
     private boolean completed;
     private LocalDateTime createdAt;
+    private Long version;
 
     public TaskResponse(Long id, String title, String description,
-                        boolean completed, LocalDateTime createdAt) {
+                        boolean completed, LocalDateTime createdAt,  Long version) {
         this.id = id;
         this.title = title;
         this.description = description;
         this.completed = completed;
         this.createdAt = createdAt;
+        this.version = version;
     }
 
     public Long getId() {

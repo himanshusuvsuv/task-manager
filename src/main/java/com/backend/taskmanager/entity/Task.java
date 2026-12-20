@@ -56,4 +56,7 @@ public class Task {
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
+
+    public Long getVersion() {return version;}
+    public void setVersion(Long version) {this.version = version;}
 }

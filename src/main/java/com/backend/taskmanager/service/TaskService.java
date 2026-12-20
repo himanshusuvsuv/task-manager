@@ -2,10 +2,12 @@ package com.backend.taskmanager.service;
 
 import com.backend.taskmanager.dto.TaskRequest;
 import com.backend.taskmanager.dto.TaskResponse;
+import com.backend.taskmanager.dto.TaskUpdateRequest;
 import com.backend.taskmanager.entity.Task;
 import com.backend.taskmanager.exception.ResourceNotFoundException;
 import com.backend.taskmanager.repository.TaskRepository;
 import jakarta.transaction.Transactional;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.stereotype.Service;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -62,18 +64,28 @@ public class TaskService {
     }
 
     @Transactional
-    public TaskResponse updateTask(Long id, TaskRequest request) {
+    public TaskResponse updateTask(Long id, TaskUpdateRequest request) {
         Task task = taskRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Task not found with ID: " + id
                 ));
 
+        if (!task.getVersion().equals(request.getVersion())) {
+            throw new OptimisticLockingFailureException(
+                    "Task was modified by another request"
+            );
+        }
+
         task.setTitle(request.getTitle());
         task.setDescription(request.getDescription());
 
-        Task updatedTask = taskRepository.save(task);
+        /// we don't need this because hibernate uses Dirty checking to automatically detect changes
+        /// to managed entities and synchronize them with the database during flush or transaction commit.
+        /// Therefore, calling save() explicitly is unnecessary when updating an already managed entity inside a transaction.
 
-        return mapToResponse(updatedTask);
+        // Task updatedTask = taskRepository.save(task);
+
+        return mapToResponse(task);
     }
 
     @Transactional
@@ -95,7 +107,8 @@ public class TaskService {
                 task.getTitle(),
                 task.getDescription(),
                 task.isCompleted(),
-                task.getCreatedAt()
+                task.getCreatedAt(),
+                task.getVersion()
         );
     }
 }

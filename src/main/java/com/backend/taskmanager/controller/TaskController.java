@@ -2,6 +2,7 @@ package com.backend.taskmanager.controller;
 
 import com.backend.taskmanager.dto.TaskRequest;
 import com.backend.taskmanager.dto.TaskResponse;
+import com.backend.taskmanager.dto.TaskUpdateRequest;
 import com.backend.taskmanager.service.TaskService;
 import jakarta.validation.Valid;
 import org.springframework.data.web.PageableDefault;
@@ -45,7 +46,7 @@ public class TaskController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<TaskResponse> updateTask(@PathVariable Long id, @Valid @RequestBody TaskRequest request) {
+    public ResponseEntity<TaskResponse> updateTask(@PathVariable Long id, @Valid @RequestBody TaskUpdateRequest request) {
         return ResponseEntity.ok(taskService.updateTask(id, request));
     }
 
